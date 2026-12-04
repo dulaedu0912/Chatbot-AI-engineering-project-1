@@ -53,3 +53,102 @@ To isolate project dependencies and run scripts cleanly inside VS Code:
    * Switch to the **Workspace** tab (so the configuration applies only to this project, not globally).
    * Click the **Open Settings (JSON)** icon in the top-right corner.
    * Search for `executorMap` (`code-runner.executorMap`) and update the `"python"` entry to point directly to your virtual environment's Python executable path.
+
+# Building the Chat Function
+
+## 1. Setting Up the Program Entry Point
+
+* In `chatbot.py`, start by defining a `main()` function (initially using the `pass` keyword as a placeholder so Python does not raise an indentation/empty-block syntax error).
+* Use Python's standard entry-point guard (`if __name__ == "__main__":`) to ensure `main()` runs only when `chatbot.py` is executed directly (and not when imported as a module into another file):
+
+```python
+if __name__ == "__main__":
+    main()
+```
+
+## 2. Capturing User Input
+
+* Inside `main()`, prompt the user for a query using Python's built-in `input()` function with the label `"Ask something: "` and store their text in a variable named `user_input`.
+
+## 3. Defining the `bot()` Function
+
+* Create a dedicated function `def bot(message):` that will hold the chatbot's core logic (and will later be connected to a real LLM).
+* **Parameter (`message`):** Represents the user's question/query passed to the bot.
+* **Placeholder Response:** To keep the initial skeleton simple before adding LLM API calls, ignore `message` for now and return a hardcoded string stored in `answer` (`"Hello, how can I help you?"`):
+
+```python
+def bot(message):
+    answer = "Hello, how can I help you?"
+    return answer
+```
+
+## 4. Wiring `bot()` into `main()`
+
+* Inside `main()`, call `bot(user_input)`, save the returned string in a variable called `bot_answer`, and print it to the console:
+
+```python
+def bot(message):
+    answer = "Hello, how can I help you?"
+    return answer
+
+
+def main():
+    user_input = input("Ask something: ")
+    bot_answer = bot(user_input)
+    print(bot_answer)
+
+
+if __name__ == "__main__":
+    main()
+```
+
+# What is an LLM
+
+## 1. From Using Chatbots to AI Engineering
+
+* **End-User Workflow vs. Programmatic Workflow:** Normally, as a user of tools like ChatGPT or Claude, you type a question into a web interface and read the answer directly.
+* **Programmatic Integration:** Instead of interacting through a chat UI, you write a program that sends user queries to an LLM and receives responses back inside your code.
+* **AI Engineering vs. Model Building:**
+  * Rather than training or building machine learning models from scratch, **AI Engineers** work with **pre-trained models**.
+  * The core focus of AI engineering is integrating these existing models into real-world products and applications to add AI-powered features.
+
+## 2. How an LLM Generates Text
+
+* **Token-by-Token Generation:** Under the hood, a Large Language Model (LLM) generates text sequentially—one **token** at a time—predicting what comes next based on the input prompt and the tokens generated so far.
+* **Completion Token (Stop Signal):** The model continues generating tokens until it produces a special **completion token**, which signals that the response is finished and returns the final output.
+
+## 3. Well-Known Large Language Models
+
+The instructor highlights several major LLMs and their creators that you will encounter in AI engineering:
+
+* **ChatGPT / GPT models** — OpenAI
+* **Claude** — Anthropic
+* **Gemini** — Google
+* **Llama** — Meta
+* **Mistral** — Mistral AI
+* **DeepSeek** — DeepSeek
+
+# Exploring Hugging Face & Open-Source vs. Proprietary Models
+
+## 1. Navigating the Hugging Face Models Hub
+
+* **What is Hugging Face?** A central platform where you can discover, inspect, and experiment with pre-trained AI models without needing your own local hardware.
+* **Models Section:** Browse published models, search by name, and narrow results using filters (such as libraries like **PyTorch**, **TensorFlow**, and Hugging Face's own **Transformers** library, as well as inference providers).
+* **Model Variations & Versions:** Popular open-source model families (such as Meta's **Llama**) appear in multiple variations—often sharing the same underlying architecture but differing in parameter count or fine-tuning.
+
+## 2. Understanding Model Cards & Hosted Inference
+
+* **Model Identifier:** Each model has a unique identifier string (with a one-click copy icon) used to load or reference the model in code.
+* **Model Card (Documentation):** The main page of a model acts as its technical documentation, detailing:
+  * What the model is and who published it.
+  * How it was trained and which datasets were used.
+  * Evaluation **benchmarks** to help you decide whether the model fits your use case.
+* **In-Browser Testing:** Many model pages include an interactive widget allowing you to enter prompts and test responses directly in your browser without downloading the model to your computer or server.
+* **"Use this model" Button:** Provides starter code snippets and notebooks showing how to load or call the model across different libraries and providers—making it beginner-friendly.
+
+## 3. Closed-Source vs. Open-Source Models
+
+* **Closed-Source (Proprietary) Models:** Models created by companies like OpenAI or Anthropic are accessible only through the APIs provided by those companies themselves.
+* **Open-Source Models:** When you find an open-source model on Hugging Face, you have **two ways** to use it:
+  1. **Self-Hosting (Local/Server):** Download and run the model directly on your own hardware.
+  2. **Inference Providers (APIs):** Use a third-party provider that has already deployed the model on their own optimized hardware and exposes access through an API (which is the approach used next with **Groq**).
