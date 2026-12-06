@@ -328,3 +328,48 @@ In the Groq code snippet displayed during this section (`model="openai/gpt-oss-2
 * **`stream` (`True` / `False`):** Determines whether the response is sent back incrementally token-by-token in real time (`True`) or returned all at once after generation finishes (`False`).
 * **`stop` (`None` or string/list):** Specifies custom stop sequences that immediately halt text generation if the model outputs them.
 * **`reasoning_effort` (`"low"` / `"medium"` / `"high"`):** Available on reasoning-capable models to control how much internal thinking/compute the model spends before answering.
+
+# 9.Adding a Conversation Loop
+
+## 1. Purpose of Refactoring into a `chat()` Function
+
+* Previously, the single-turn prompt logic lived directly inside `main()`.
+* To keep the code clean and modular, the instructor extracts the loop logic into a dedicated `chat()` function and calls `chat()` inside `main()`.
+
+## 2. Exact Code Shown on Screen
+
+```python
+def chat():
+    while True:
+        user_input = input(
+            'Ask something: (type "q" to terminate): ').strip().lower()
+
+        if user_input == 'q':
+            print('Good luck')
+            break
+
+        bot_answer = bot(user_input)
+        print(bot_answer)
+
+
+def main():
+    chat()
+
+
+if __name__ == '__main__':
+    main()
+```
+
+## 3. Step-by-Step Breakdown of How It Works
+
+1. **Infinite Loop (`while True:`):** Keeps the program running continuously so the user can send multiple messages without restarting the script.
+2. **Reading & Normalizing Input:**
+   * `input('Ask something: (type "q" to terminate): ')` prompts the user in the terminal.
+   * `.strip()` removes accidental leading or trailing whitespace.
+   * `.lower()` converts the input to lowercase so typing either `'q'` or `'Q'` matches the exit check cleanly.
+3. **Exit Condition (`if user_input == 'q':`):**
+   * Prints `'Good luck'` and executes `break` to exit the `while True` loop and terminate the program cleanly.
+4. **Calling the Bot & Printing Output:**
+   * Passes `user_input` to `bot(user_input)`, stores the returned string in `bot_answer`, and prints it.
+5. **Transition to Conversation History:**
+   * After testing the loop with `"hello"`, the instructor points out the next critical limitation: although the user can now ask multiple questions in a row, the chatbot still has no memory between turns—which leads directly into implementing **Conversation History**.
