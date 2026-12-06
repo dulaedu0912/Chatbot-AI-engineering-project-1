@@ -373,3 +373,17 @@ if __name__ == '__main__':
    * Passes `user_input` to `bot(user_input)`, stores the returned string in `bot_answer`, and prints it.
 5. **Transition to Conversation History:**
    * After testing the loop with `"hello"`, the instructor points out the next critical limitation: although the user can now ask multiple questions in a row, the chatbot still has no memory between turns—which leads directly into implementing **Conversation History**.
+
+# 10.Conversation History
+
+## 1. The Follow-Up Question Problem
+
+* **Slide Title:** `AN EXAMPLE` — **Follow-up Questions** (with **Chatbot** header).
+* **Example Exchange Shown on Screen:**
+  * **User:** *"What is the capital of France?"*
+  * **Assistant:** *"The capital of France is Paris."*
+  * **User:** *"What is its population?"*
+  * **Assistant:** *"Sorry, I'm not sure what 'its' refers to."*
+* **Key Takeaway on Screen:** *"The model sees only the last question"* (with caption/subtitle: *"That's the whole point of what I'm going to talk about."*).
+* **Why This Happens:** Without conversation history sent along with the new prompt, the model only receives the latest follow-up message (`"What is its population?"`) and lacks context from earlier turns (`"What is the capital of France?"` / `"Paris"`).
+
